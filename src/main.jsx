@@ -6,6 +6,6 @@ import AdminPage from './AdminPage.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    {window.location.pathname === '/admin' ? <AdminPage /> : <App />}
+    {window.location.pathname.replace(/\/+$/, '') === '/admin' ? <AdminPage /> : <App />}
   </StrictMode>,
 )
