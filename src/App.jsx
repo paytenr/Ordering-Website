@@ -22,6 +22,13 @@ function App() {
   const today = new Date();
   const [selectedTime, setSelectedTime] = useState();
 
+  function getLocalDateString(date) {
+    const year = date.getFullYear()
+    const month = String(date.getMonth() + 1).padStart(2, '0')
+    const day = String(date.getDate()).padStart(2, '0')
+    return `${year}-${month}-${day}`
+  }
+
   async function handleSubmit() {
     if (!isSupabaseConfigured || !supabase) {
       alert("Ordering is unavailable until Supabase environment variables are configured.");
@@ -49,7 +56,7 @@ function App() {
             phone,
             email,
             dozen_count: count,
-            pickup_date: selectedDate.toISOString().split("T")[0],
+            pickup_date: getLocalDateString(selectedDate),
             notes: "N/A",
             status: "PENDING",
           },

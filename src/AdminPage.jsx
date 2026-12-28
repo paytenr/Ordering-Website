@@ -129,6 +129,20 @@ export default function AdminPage() {
     return total
   }, {})
 
+  function formatPickupDate(value) {
+    if (!value) return 'Not set'
+
+    const datePart = String(value).slice(0, 10)
+    const [year, month, day] = datePart.split('-').map(Number)
+
+    if (!year || !month || !day) return 'Invalid date'
+
+    const date = new Date(year, month - 1, day)
+    if (Number.isNaN(date.getTime())) return 'Invalid date'
+
+    return date.toLocaleDateString()
+  }
+
   if (!isSupabaseConfigured || !supabase) {
     return (
       <main className="admin-shell">
@@ -243,7 +257,7 @@ export default function AdminPage() {
               </div>
               <div className="order-detail">
                 <span>Pickup date</span>
-                <strong>{order.pickup_date ? new Date(`${order.pickup_date}T00:00:00`).toLocaleDateString() : 'Not set'}</strong>
+                <strong>{formatPickupDate(order.pickup_date)}</strong>
               </div>
               <label className="status-select">
                 <span>Status</span>
