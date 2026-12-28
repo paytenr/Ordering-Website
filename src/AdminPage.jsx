@@ -143,6 +143,13 @@ export default function AdminPage() {
     return date.toLocaleDateString()
   }
 
+  function formatPaymentPreference(notes) {
+    const prefix = 'Payment preference: '
+    return typeof notes === 'string' && notes.startsWith(prefix)
+      ? notes.slice(prefix.length)
+      : 'Not recorded'
+  }
+
   if (!isSupabaseConfigured || !supabase) {
     return (
       <main className="admin-shell">
@@ -163,7 +170,7 @@ export default function AdminPage() {
     return (
       <main className="admin-shell">
         <form className="admin-login-card" onSubmit={signIn}>
-          <span className="admin-badge">For mom!</span>
+          <span className="admin-badge">Wendy's Hen House</span>
           <h1>Order dashboard</h1>
           <p>Sign in to view and manage egg orders.</p>
           <label>
@@ -198,7 +205,7 @@ export default function AdminPage() {
     <main className="admin-dashboard">
       <header className="admin-header">
         <div>
-          <span className="admin-badge">Mom's dashboard</span>
+          <span className="admin-badge">Wendy's Hen House</span>
           <h1>Egg orders</h1>
         </div>
         <button type="button" className="admin-logout" onClick={signOut}>Sign out</button>
@@ -258,6 +265,10 @@ export default function AdminPage() {
               <div className="order-detail">
                 <span>Pickup date</span>
                 <strong>{formatPickupDate(order.pickup_date)}</strong>
+              </div>
+              <div className="order-detail">
+                <span>Payment preference</span>
+                <strong>{formatPaymentPreference(order.notes)}</strong>
               </div>
               <label className="status-select">
                 <span>Status</span>
