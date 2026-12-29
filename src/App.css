@@ -460,46 +460,49 @@
 
 .gallery-section {
   margin: 24px 0 0;
-  padding: 28px;
-  border: 1px solid rgba(92, 64, 51, 0.12);
-  border-radius: 20px;
-  background: rgba(255, 252, 245, 0.92);
-  box-shadow: 0 10px 30px rgba(74, 59, 42, 0.06);
+  padding: 28px 0;
 }
 .gallery-section.compact { max-width: 920px; margin: 24px auto 0; }
 .gallery-heading { margin-bottom: 18px; }
-.gallery-heading .eyebrow { margin-bottom: 6px; }
-.gallery-heading h2 { font-size: 25px; }
-.gallery-heading p { margin-top: 6px; color: #817462; font-size: 13px; }
+.gallery-heading h2 { margin: 0; font-size: 25px; }
 .gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  columns: 4 210px;
+  column-gap: 8px;
 }
 .gallery-card {
+  display: inline-block;
+  width: 100%;
   overflow: hidden;
-  margin: 0;
-  border: 1px solid #e5dccd;
-  border-radius: 14px;
+  margin: 0 0 8px;
+  break-inside: avoid;
+  vertical-align: top;
+}
+.gallery-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.gallery-section.compact .gallery-grid { columns: 3 180px; }
+.gallery-more {
+  display: block;
+  margin: 18px auto 0;
+  padding: 10px 16px;
+  border: 1px solid #d7cdbb;
+  border-radius: 999px;
   background: #fffaf0;
-}
-.gallery-card img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
-.gallery-card figcaption {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding: 12px 14px;
-  color: #403126;
-  font-size: 14px;
+  color: #657e62;
+  font-size: 13px;
   font-weight: 800;
+  cursor: pointer;
 }
-.gallery-card figcaption span { color: #91836f; font-size: 11px; font-weight: 500; }
+.gallery-more:hover { border-color: #657e62; }
 
 @media (max-width: 900px) {
   .shop { padding: 24px 20px 48px; }
   .order-layout { grid-template-columns: 1fr; }
   .summary-card { position: static; }
   .egg-mark { width: 120px; height: 120px; flex-basis: 120px; }
+  .gallery-grid { columns: 3 180px; }
 }
 
 @media (max-width: 620px) {
@@ -517,8 +520,9 @@
   .payment-options { grid-template-columns: 1fr; }
   .thank-you-card { padding: 24px 18px; }
   .thank-you-details { grid-template-columns: 1fr; text-align: center; }
-  .gallery-section { padding: 18px 14px; }
-  .gallery-grid { grid-template-columns: 1fr; }
+  .gallery-section { padding: 18px 0; }
+  .gallery-grid { columns: 2 120px; column-gap: 6px; }
+  .gallery-section.compact .gallery-grid { columns: 3 90px; }
   .quantity-heading { flex-wrap: wrap; }
   .quantity-heading > div:nth-child(2) { min-width: calc(100% - 42px); }
   .dozen-counter { margin-left: 42px; }

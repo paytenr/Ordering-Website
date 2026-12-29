@@ -7,41 +7,112 @@ import emailjs from '@emailjs/browser'
 import chickenCoopPhoto from './assets/chicken-coop.jpg'
 import hensFeedingPhoto from './assets/hens-feeding.jpg'
 import freshEggsPhoto from './assets/fresh-eggs.jpg'
+import roostingHensPhoto from './assets/69a3dd37-7d75-4c5d-bd31-df74167d5688-gallery.jpg'
+import yardFlockPhoto from './assets/7568917d-d58b-4704-a8d5-d4e42ad46a0d-gallery.jpg'
+import feedingHensPhoto from './assets/764ae4f9-799d-49db-b2a0-d68f5d98d76e.jpg'
+import henHouseInteriorPhoto from './assets/7447b078-b1cf-421b-9f15-3455661e85c8-gallery.jpg'
+import freeRangeFlockPhoto from './assets/80b7af13-806e-4108-bae0-d9ed0147d87a-gallery.jpg'
+import perchHensPhoto from './assets/cb5ba15f-05aa-436f-8441-68ed31a523fb-gallery.jpg'
+import nestingAreaPhoto from './assets/13e776ea-5143-4528-9d89-6995058ec38c-gallery.jpg'
+import freeRangeSignPhoto from './assets/81742108-933d-4e29-be94-90f63e615389-gallery.jpg'
+import flockAtFeederPhoto from './assets/2ef117d8-7d6f-441c-86ee-28954db9b607-gallery.jpg'
+import coopExteriorPhoto from './assets/28BA438F-8D9C-4447-BD27-66592991DEFA.jpg'
+import eggCollectionPhoto from './assets/08FA3572-9963-4DD0-9F5A-AD4291BE5DFD.jpg'
+import nighttimeHensPhoto from './assets/A4401A58-A9E4-47A3-A1F8-5155053B65B5.jpg'
+import coopFlockPhoto from './assets/ED3B6ADB-F919-44D7-83FE-AC861F42F1BA.jpg'
+import eggsInBucketPhoto from './assets/04ab7226-fd27-4566-9c4f-6c0464bb135d-gallery.jpg'
 
 const galleryItems = [
   {
     image: chickenCoopPhoto,
     alt: 'A hen in the nesting area at Wendy’s Hen House',
-    title: 'In the coop',
   },
   {
     image: hensFeedingPhoto,
     alt: 'The hens gathered around their feeder',
-    title: 'The hens',
   },
   {
     image: freshEggsPhoto,
     alt: 'Fresh eggs collected at Wendy’s Hen House',
-    title: 'Fresh eggs',
+  },
+  {
+    image: roostingHensPhoto,
+    alt: 'Hens perched on wooden roosts inside the hen house',
+  },
+  {
+    image: yardFlockPhoto,
+    alt: 'The flock gathered in the sunny outdoor run',
+  },
+  {
+    image: feedingHensPhoto,
+    alt: 'A person feeding the hens in their run',
+  },
+  {
+    image: henHouseInteriorPhoto,
+    alt: 'The inside of the hen house with hens on their perches',
+  },
+  {
+    image: freeRangeFlockPhoto,
+    alt: 'Hens exploring the grass around their coop',
+  },
+  {
+    image: perchHensPhoto,
+    alt: 'Hens resting on the indoor roosts',
+  },
+  {
+    image: nestingAreaPhoto,
+    alt: 'A hen beside the nesting boxes',
+  },
+  {
+    image: freeRangeSignPhoto,
+    alt: 'The hens gathered behind a free-range sign',
+  },
+  {
+    image: flockAtFeederPhoto,
+    alt: 'Hens gathered around a feeder',
+  },
+  {
+    image: coopExteriorPhoto,
+    alt: 'The chicken coop and outdoor run',
+  },
+  {
+    image: eggCollectionPhoto,
+    alt: 'A basket of collected eggs in the chicken coop',
+  },
+  {
+    image: nighttimeHensPhoto,
+    alt: 'Hens resting on the roost at night',
+  },
+  {
+    image: coopFlockPhoto,
+    alt: 'Hens gathered inside the coop',
+  },
+  {
+    image: eggsInBucketPhoto,
+    alt: 'Freshly gathered eggs in a yellow bucket',
   },
 ]
 
-function PhotoGallery({ compact = false }) {
+function PhotoGallery({ compact = false, onViewAll }) {
+  const photos = compact ? galleryItems.slice(0, 3) : galleryItems
+
   return (
     <section className={`gallery-section${compact ? ' compact' : ''}`}>
       <div className="gallery-heading">
-        <span className="eyebrow">A little look around</span>
         <h2>Wendy's Gallery</h2>
-        <p>A few snapshots of life at Wendy’s Hen House.</p>
       </div>
       <div className="gallery-grid">
-        {galleryItems.map((item) => (
-          <figure className="gallery-card" key={item.title}>
-            <img src={item.image} alt={item.alt} />
-            <figcaption>{item.title}</figcaption>
+        {photos.map((item) => (
+          <figure className="gallery-card" key={item.image}>
+            <img src={item.image} alt={item.alt} loading="lazy" decoding="async" />
           </figure>
         ))}
       </div>
+      {compact && (
+        <button type="button" className="gallery-more" onClick={onViewAll}>
+          Browse all photos
+        </button>
+      )}
     </section>
   )
 }
@@ -277,7 +348,7 @@ function App() {
               Place another order
             </button>
           </section>
-          <PhotoGallery compact />
+          <PhotoGallery compact onViewAll={() => setActiveTab('gallery')} />
         </>
       ) : (
       <form className="order-layout" onSubmit={(event) => event.preventDefault()}>
